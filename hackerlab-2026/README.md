@@ -10,7 +10,12 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 
 | Challenge | Category | Solved by |
 |---|---|---|
+| [Blind Spot](qualification/web/blind-spot/) | web | team |
+| [Gingembre](qualification/web/gingembre/) | web | team |
+| [Great Sage Equal to Heaven](qualification/web/great-sage-equal-to-heaven/) | web | team |
 | [Hold the Front Page](qualification/web/hold-the-front-page/) | web | team |
+| [Naisen](qualification/web/naisen/) | web | team |
+| [The Last Edit](qualification/web/the-last-edit/) | web | team |
 
 ## Finals (November 2026)
 
