@@ -11,6 +11,12 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | Challenge | Category | Solved by |
 |---|---|---|
 | [Griot](qualification/ai-ml/griot/) | ai-ml | team |
+| [Kick](qualification/boot2root/kick/) | boot2root | team |
+| [Le Rêve Lucide](qualification/boot2root/le-reve-lucide/) | boot2root | team |
+| [Limbo](qualification/boot2root/limbo/) | boot2root | team |
+| [Mr. Charles](qualification/boot2root/mr-charles/) | boot2root | team |
+| [The Architect](qualification/boot2root/the-architect/) | boot2root | team |
+| [The Totem](qualification/boot2root/the-totem/) | boot2root | team |
 | [Den Den Mushi](qualification/misc/den-den-mushi/) | misc | team |
 | [Eshu](qualification/misc/eshu/) | misc | team |
 | [Sphinx](qualification/misc/sphinx/) | misc | team |
