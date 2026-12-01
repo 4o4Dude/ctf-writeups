@@ -17,11 +17,14 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Mr. Charles](qualification/boot2root/mr-charles/) | boot2root | team |
 | [The Architect](qualification/boot2root/the-architect/) | boot2root | team |
 | [The Totem](qualification/boot2root/the-totem/) | boot2root | team |
+| [Col D. Trail](qualification/brainfuck/col-d-trail/) | brainfuck | team |
 | [Capteur de sécurité](qualification/exploitation/capteur-de-securite/) | exploitation | team |
 | [Portail webmail](qualification/exploitation/portail-webmail/) | exploitation | team |
 | [Serveur de rebond](qualification/exploitation/serveur-de-rebond/) | exploitation | team |
+| [Source compromise](qualification/exploitation/source-compromise/) | exploitation | team |
 | [Voile de FER](qualification/exploitation/voile-de-fer/) | exploitation | team |
 | [ws01](qualification/exploitation/ws01/) | exploitation | team |
+| [Vantage](qualification/infra/vantage/) | infra | team |
 | [Den Den Mushi](qualification/misc/den-den-mushi/) | misc | team |
 | [Eshu](qualification/misc/eshu/) | misc | team |
 | [Sphinx](qualification/misc/sphinx/) | misc | team |
@@ -34,6 +37,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Toxic](qualification/osint/toxic/) | osint | team |
 | [Vestigium](qualification/osint/vestigium/) | osint | team |
 | [Ymir](qualification/osint/ymir/) | osint | team |
+| [L'Extracteur](qualification/privesc/l-extracteur/) | privesc | team |
 | [The Projection](qualification/pwn/the-projection/) | pwn | team |
 | [Uwagaki](qualification/pwn/uwagaki/) | pwn | team |
 | [Blind Spot](qualification/web/blind-spot/) | web | team |
