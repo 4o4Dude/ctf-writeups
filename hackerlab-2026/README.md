@@ -11,7 +11,10 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | Challenge | Category | Solved by |
 |---|---|---|
 | [Griot](qualification/ai-ml/griot/) | ai-ml | team |
+| [Den Den Mushi](qualification/misc/den-den-mushi/) | misc | team |
+| [Eshu](qualification/misc/eshu/) | misc | team |
 | [Sphinx](qualification/misc/sphinx/) | misc | team |
+| [Strange](qualification/misc/strange/) | misc | team |
 | [Bohemian Rhapsody](qualification/osint/bohemian-rhapsody/) | osint | team |
 | [Dead Drop](qualification/osint/dead-drop/) | osint | team |
 | [Legion](qualification/osint/legion/) | osint | team |
@@ -21,6 +24,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Vestigium](qualification/osint/vestigium/) | osint | team |
 | [Ymir](qualification/osint/ymir/) | osint | team |
 | [The Projection](qualification/pwn/the-projection/) | pwn | team |
+| [Uwagaki](qualification/pwn/uwagaki/) | pwn | team |
 | [Blind Spot](qualification/web/blind-spot/) | web | team |
 | [Gingembre](qualification/web/gingembre/) | web | team |
 | [Great Sage Equal to Heaven](qualification/web/great-sage-equal-to-heaven/) | web | team |
