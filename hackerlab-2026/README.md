@@ -10,6 +10,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 
 | Challenge | Category | Solved by |
 |---|---|---|
+| [Hold the Front Page](qualification/web/hold-the-front-page/) | web | team |
 
 ## Finals (November 2026)
 
