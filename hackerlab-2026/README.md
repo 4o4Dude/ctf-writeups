@@ -24,6 +24,13 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Source compromise](qualification/exploitation/source-compromise/) | exploitation | team |
 | [Voile de FER](qualification/exploitation/voile-de-fer/) | exploitation | team |
 | [ws01](qualification/exploitation/ws01/) | exploitation | team |
+| [Another Man](qualification/forensics/another-man/) | forensics | team |
+| [Arrival](qualification/forensics/arrival/) | forensics | team |
+| [Barton Fink](qualification/forensics/barton-fink/) | forensics | team |
+| [Counterfeit](qualification/forensics/counterfeit/) | forensics | team |
+| [Il Mandante](qualification/forensics/il-mandante/) | forensics | team |
+| [Memento](qualification/forensics/memento/) | forensics | team |
+| [Ppuri Eomneun Ja](qualification/forensics/ppuri-eomneun-ja/) | forensics | team |
 | [Vantage](qualification/infra/vantage/) | infra | team |
 | [Den Den Mushi](qualification/misc/den-den-mushi/) | misc | team |
 | [Eshu](qualification/misc/eshu/) | misc | team |
