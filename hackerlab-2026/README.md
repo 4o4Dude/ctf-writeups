@@ -10,6 +10,14 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 
 | Challenge | Category | Solved by |
 |---|---|---|
+| [Bohemian Rhapsody](qualification/osint/bohemian-rhapsody/) | osint | team |
+| [Dead Drop](qualification/osint/dead-drop/) | osint | team |
+| [Legion](qualification/osint/legion/) | osint | team |
+| [Simulacrum](qualification/osint/simulacrum/) | osint | team |
+| [The Trail of D.](qualification/osint/the-trail-of-d/) | osint | team |
+| [Toxic](qualification/osint/toxic/) | osint | team |
+| [Vestigium](qualification/osint/vestigium/) | osint | team |
+| [Ymir](qualification/osint/ymir/) | osint | team |
 | [Blind Spot](qualification/web/blind-spot/) | web | team |
 | [Gingembre](qualification/web/gingembre/) | web | team |
 | [Great Sage Equal to Heaven](qualification/web/great-sage-equal-to-heaven/) | web | team |
