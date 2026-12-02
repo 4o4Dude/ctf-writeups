@@ -2,7 +2,7 @@
 
 HackerLab is a national CTF in Benin, organised by ASIN on the platform [ctf.hackerlab.bj](https://ctf.hackerlab.bj). The 2026 edition, *Sous le masque numérique*, puts players in charge of defending Tervalis, a fictional nation hit by espionage, data theft and attacks on critical infrastructure. Flags look like `HLB2026{...}`.
 
-Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The finals took place in Benin, and sh4ck took my seat there, so this repo only covers the qualifiers.
+Our team, Radiant: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The finals took place in Benin, and sh4ck took my seat there, so this repo only covers the qualifiers.
 
 ## Qualifiers (August 2026)
 
