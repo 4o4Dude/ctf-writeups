@@ -4,7 +4,7 @@
 |---|---|
 | Event | HackerLab 2026, qualifiers |
 | Category | forensics, with misc, pwn, crypto and web questions |
-| Challenges | 13, from Background Noise (100 points, 138 solves) to Smooth Criminal (200 points, 61 solves) |
+| Challenges | 12, from Background Noise (100 points, 138 solves) to Cold Storage (100 points, 73 solves) |
 | Flags | `HLB2026{...}` |
 
 An attack on TervaGrid, the power grid operator of Tervalis. The mission has two halves on two instances:
@@ -26,9 +26,8 @@ An attack on TervaGrid, the power grid operator of Tervalis. The mission has two
 | 10. what runs at night? | Moonwalking | [The night job](#10-moonwalking) |
 | 11. the second way back in | Deadman | [SSH key](#11-deadman) |
 | 12. the secret in old backups | Cold Storage | [Backups](#12-cold-storage) |
-| 13. decrypt the operator's session | Smooth Criminal | [The session](#13-smooth-criminal) |
 
-Instance addresses changed at every launch, so they're written as host names below. The addresses in the pcap of question 13 are documentation ranges.
+Instance addresses changed at every launch, so they're written as host names below.
 
 ## 1. The radio band
 
@@ -382,45 +381,3 @@ The backup key opens `root@backup-01`. Old archives are kept there:
 ```
 
 It contains `etc-billing/.env.bak` with an `ADMIN_API_TOKEN`. The challenge asks for the secret "for which a key still works": this token was never rotated out of the backups, and its value is the flag.
-
-## 13. Smooth Criminal
-
-> Servez-vous de la capture ci-jointe et de la clé récupérée dans « Moonwalking ».
-
-A 48 MB pcap, 104,625 packets, mostly normal traffic to the billing portal and fake SCADA traffic. The agent's knock is the needle: `SYNC/1` appears exactly once, in TCP stream 6040, from `203.0.113.66:54321` to `192.0.2.11:80`, on 19 June 2026 between 04:08:06 and 04:08:12.
-
-```bash
-tshark -r capture.pcap -q -z follow,tcp,raw,6040
-```
-
-The first two messages are in clear (`SYNC/1 4417` and `SYNC/1 OK 4417`). Every following message is RC4 with the key from question 10, and the cipher **restarts for each message**: decrypting the stream as one continuous RC4 flow gives garbage, decrypting each message separately gives text.
-
-```python
-def rc4(key, data):
-    S = list(range(256)); j = 0
-    for i in range(256):
-        j = (j + S[i] + key[i % len(key)]) % 256; S[i], S[j] = S[j], S[i]
-    i = j = 0; out = bytearray()
-    for b in data:
-        i = (i + 1) % 256; j = (j + S[i]) % 256; S[i], S[j] = S[j], S[i]
-        out.append(b ^ S[(S[i] + S[j]) % 256])
-    return bytes(out)
-
-KEY = b"T3rv4Gr1d_C2_2026"
-# each message after the knock: rc4(KEY, bytes.fromhex(msg))
-```
-
-The session, command by command:
-
-```text
-> id                     < uid=0(root) gid=0(root) groups=0(root)
-> whoami                 < root
-> hostname               < billing-01.tervagrid.trv
-> pwd                    < /opt/tervabill
-> ls -la /               < the root listing
-> ls -la /opt/tervabill  < .ssh, .sync-agent.js, access.seed.log, dumps, nightly-backup.sh
-> echo HTNPOxxYLDc4…     < the same string, echoed back
-> uname -a               < Linux billing-01.tervagrid.trv 6.1.0-21-amd64 ...
-```
-
-Eight commands, all reconnaissance, plus one `echo` of a 64-character base64 string. That string took us a long time. Its 48 decoded bytes are all below `0x80`, which is very unlikely by chance and looks like text XORed with text. We tried repeating XOR at every period from 1 to 24, all the keys of the mission, decompression and a dozen encodings, and nothing came out readable. The question asks to reconstruct the session command by command, and our notes record the challenge as solved without keeping the exact answer we submitted, so we can't say more here about the `echo` string.

@@ -14,7 +14,7 @@ First level of the mission *Inception*, named after the film's dreams within dre
 | Level | Machine | Challenge |
 |---|---|---|
 | 1 | exfiltration relay | **Le Rêve Lucide** |
-| 2 | C2 server | [Gingembre](../../web/gingembre/), [The Projection](../../pwn/the-projection/), [Mr. Charles](../mr-charles/) |
+| 2 | C2 server | [The Projection](../../pwn/the-projection/) |
 | 3 | database server `m3-db` | [The Architect](../the-architect/) |
 | 4 | dev machine `m4-dev` | [Kick](../kick/), [The Totem](../the-totem/) |
 | limbo | domain controller | [Limbo](../limbo/) |

@@ -14,7 +14,6 @@ Our team, Radiant: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from Fr
 | [Kick](qualification/boot2root/kick/) | boot2root | team |
 | [Le Rêve Lucide](qualification/boot2root/le-reve-lucide/) | boot2root | team |
 | [Limbo](qualification/boot2root/limbo/) | boot2root | team |
-| [Mr. Charles](qualification/boot2root/mr-charles/) | boot2root | team |
 | [The Architect](qualification/boot2root/the-architect/) | boot2root | team |
 | [The Totem](qualification/boot2root/the-totem/) | boot2root | team |
 | [Col D. Trail](qualification/brainfuck/col-d-trail/) | brainfuck | team |
@@ -54,7 +53,6 @@ Our team, Radiant: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from Fr
 | [The Projection](qualification/pwn/the-projection/) | pwn | team |
 | [Uwagaki](qualification/pwn/uwagaki/) | pwn | team |
 | [Blind Spot](qualification/web/blind-spot/) | web | team |
-| [Gingembre](qualification/web/gingembre/) | web | team |
 | [Great Sage Equal to Heaven](qualification/web/great-sage-equal-to-heaven/) | web | team |
 | [Hold the Front Page](qualification/web/hold-the-front-page/) | web | team |
 | [Naisen](qualification/web/naisen/) | web | team |

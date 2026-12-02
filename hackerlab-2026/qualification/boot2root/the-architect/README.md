@@ -9,7 +9,7 @@
 
 > L'architecte ne se contente pas de visiter le rêve, il modifie la structure.
 
-Mission *Inception*, level 3 (see [Le Rêve Lucide](../le-reve-lucide/) for the map). From [Mr. Charles](../mr-charles/), we're root on the C2, and we have a password.
+Mission *Inception*, level 3 (see [Le Rêve Lucide](../le-reve-lucide/) for the map). At this point we're root on the C2 (level 2), and we have a password recovered there: `svc`'s sudo password.
 
 ## Finding the next machines
 
@@ -23,7 +23,7 @@ getent hosts m3-db m4-dev
 
 ## An SSH account with no shell
 
-The password from Mr. Charles works for `dbadmin@m3-db`. But logging in ends immediately:
+That password works for `dbadmin@m3-db`. But logging in ends immediately:
 
 ```text
 This account is currently not available.

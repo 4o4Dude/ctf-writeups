@@ -30,7 +30,7 @@ ISFT: Lavf63.1.101
 
 ## Decoy 2: a NoSQL injection with nothing at the end
 
-The platform's search field is injectable. It builds a MongoDB `$where` predicate, so we can run JavaScript in the query, the same family of bug as in [Gingembre](../../web/gingembre/). By breaking out of the string and throwing an error that contains the current document, we can make the server print whole records:
+The platform's search field is injectable. It builds a MongoDB `$where` predicate, so we can run JavaScript in the query. By breaking out of the string and throwing an error that contains the current document, we can make the server print whole records:
 
 ```javascript
 throw new Error(JSON.stringify(this))

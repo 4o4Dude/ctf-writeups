@@ -4,24 +4,20 @@
 |---|---|
 | Event | HackerLab 2026, qualifiers |
 | Category | dfir |
-| Challenges | 10, 70 points each, from Money Trees (102 solves) to Killer Queen (69 solves) |
+| Challenges | 5, 70 points each, from Money Trees (102 solves) to Black Hole Sun (74 solves) |
 | Flags | `HLB2026{...}` |
 
 > La Banque Centrale de Tervalis a signalé au CERT de Tervalis une opération financière inhabituelle sur son portail interne BCT Ops, enregistrée le 30 juillet 2026. [...] Les journaux de BCT Ops semblent désigner un unique responsable : Marc de Lacroix, administrateur du portail. [...] Ce dernier nie toute implication.
 
 A transfer of several million euros left the central bank, and the portal's logs say the administrator did it. The title gives the conclusion away: he was framed. The evidence is a logical image of `C:\Users` from his workstation (`admin_workstation.ad1` and `.ad2`, 2.4 GB uncompressed) and a 927 MB capture from the bank's proxy (`proxy-bct.pcapng`).
 
-| Question | Challenge | Covered |
+| Question | Challenge | Section |
 |---|---|---|
-| 1. accounts of the suspicious transfer | Money Trees | [yes](#money-trees-the-transfer) |
-| 2. first transfer to the same bank | The Beginning | [yes](#the-beginning-the-first-transfer-to-that-bank) |
-| 3. the machine behind it | Paranoid Android | [yes](#paranoid-android-the-machine) |
-| 4. the admin's activity on 30 July | Every Breath You Take | [not solved in our notes](#every-breath-you-take-the-question-we-couldnt-pin-down) |
-| 5. web search and external site | Search & Destroy | [yes](#search--destroy-loaded-black-hole-sun-the-trap) |
-| 6. downloaded document | Loaded | [partly](#search--destroy-loaded-black-hole-sun-the-trap) |
-| 7. unusual outgoing infrastructure | Black Hole Sun | [yes](#search--destroy-loaded-black-hole-sun-the-trap) |
-| 8 and 9. sessions, real identity | Connection Lost, The Man Behind the Curtain | no |
-| 10. who is responsible | Killer Queen | [yes](#killer-queen) |
+| 1. accounts of the suspicious transfer | Money Trees | [link](#money-trees-the-transfer) |
+| 2. first transfer to the same bank | The Beginning | [link](#the-beginning-the-first-transfer-to-that-bank) |
+| 3. the machine behind it | Paranoid Android | [link](#paranoid-android-the-machine) |
+| 5. web search and external site | Search & Destroy | [link](#search--destroy-black-hole-sun-the-trap) |
+| 7. unusual outgoing infrastructure | Black Hole Sun | [link](#search--destroy-black-hole-sun-the-trap) |
 
 All the times below are UTC. The pcap displays `+0100` only because of the analysis machine's time zone. Four sources agree to the second: the Firefox history, the pcap, the `date:` header in Firefox's cache, and the bank's transfer log.
 
@@ -80,7 +76,7 @@ The disk confirms the name: Firefox's `prefs.js` contains `"Firefox de marc sur 
 
 The TLS traffic to the portal can't be decrypted (no key log in the capture). The browser's cache on the disk is where the requests are.
 
-## Search & Destroy, Loaded, Black Hole Sun: the trap
+## Search & Destroy, Black Hole Sun: the trap
 
 Firefox's disk cache (`cache2/entries/`) stores each response body followed by metadata: the URL, the method and the response headers, including the server's `date:`. It's the only place that shows the portal's API calls, since `POST` requests don't appear in the history. Parsing the binary header of the metadata didn't match the documentation for this version, but a regex on the NUL-separated key/value pairs worked.
 
@@ -128,7 +124,6 @@ The script shows a "partner content" popup offering a McKinsey white paper. The 
 So:
 
 - Search & Destroy: the search was `world bank latest breaking news`, and the external platform is `financial-wire.press`;
-- Loaded: the file is `mckinsey-ai-banking-2026.pdf`, downloaded from `/dl/2026-q3-wp`. The flag also asks for its SHA-256, which our notes don't keep;
 - Black Hole Sun: the unusual infrastructure is `partner-content.io`, at `203.0.113.42`.
 
 Two more details support this story:
@@ -137,15 +132,3 @@ Two more details support this story:
 - the Firefox history has 27 missing visit IDs. For two pages, `moz_places.visit_count` is 1 but no visit row exists, last visited at 12:56:55 and 12:57:00: the compromised article and the PDF download. The counter wasn't decremented, so the rows were deleted directly in SQL, not through Firefox.
 
 Some things looked suspicious and weren't: a `Firefox.exe` on the desktop is genuinely signed by Mozilla and was created on 11 August, after the facts; `bct-mobile.apk` contains a README saying it's a placeholder for the scenario; `NTUSER.DAT` is empty because the hive was locked during acquisition.
-
-## Every Breath You Take: the question we couldn't pin down
-
-> Reconstituez l'activité de l'administrateur sur le portail interne BCT le 30 juillet 2026.
-
-The flag is `HH:MM:SS_HH:MM:SS_N`: first request, last request, number of requests. We submitted `00:30:09_22:41:48_52`, then `..._63`. Both were rejected.
-
-The difficulty is the definition of "a request". The browsers give 43 visits to BCT Ops that day (26 in Edge in the morning, 17 in Firefox), the Firefox cache adds 11 API calls, and the server's own logs would also count stylesheets and favicons that the client served from cache. We don't have those logs. Our notes end with a list of candidates and no validated answer.
-
-## Killer Queen
-
-The last question asks for the organisation and the state behind the incident. The answer validated by the team was `VARELCORP Solutions`, of `Varelia`. Our notes don't keep the steps of questions 8 and 9 (the sessions to the attacker's infrastructure and the identity behind `partner-content.io`) that lead there.

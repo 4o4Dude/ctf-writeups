@@ -4,23 +4,20 @@
 |---|---|
 | Event | HackerLab 2026, qualifiers |
 | Category | forensics |
-| Challenges | 10, from Prémices (70 points, 178 solves) to Tic Tac Backdoor (100 points, 84 solves) |
+| Challenges | 7, from Prémices (70 points, 178 solves) to Mr. Host (70 points, 145 solves) |
 | Flags | `HLB2026{...}` |
 
-An attack on AquaTerv, the water utility of Tervalis. The evidence comes from the administrator's Windows workstation: a memory image (`DESKTOP.raw`, 2 GB), a logical disk acquisition (`admin_desktop.ad1`), then a 321 MB network capture and an archive of a Linux server for the later questions.
+An attack on AquaTerv, the water utility of Tervalis. The evidence comes from the administrator's Windows workstation: a memory image (`DESKTOP.raw`, 2 GB), a logical disk acquisition (`admin_desktop.ad1`), then a 321 MB network capture.
 
-| Question | Challenge | Covered |
+| Question | Challenge | Section |
 |---|---|---|
-| 1. host name and admin user | Prémices | [yes](#1-prémices-whose-machine) |
-| 2. the two malicious processes | Under Pressure | [yes](#2-under-pressure-two-processes-that-dont-belong) |
-| 3. C2 address and port | Submerged | [yes](#3-submerged-the-c2) |
-| 4. C2 framework | Wet Memory | [yes](#4-wet-memory-the-framework) |
-| 5. persistence technique | Can't Kill Me | [yes](#5-cant-kill-me-persistence) |
-| 6. attack on an internal service | Go or Bust | [yes](#6-go-or-bust-the-internal-target) |
-| 7. credentials and uploaded file | Mr. Host | [yes](#7-mr-host-decrypting-the-sliver-traffic) |
-| 8. decrypt the traffic | Secret Echo | [partly](#8-secret-echo) |
-| 9. accounts and persistence on the server | Deep Layer | [yes](#9-deep-layer) |
-| 10. a second compromised machine | Tic Tac Backdoor | no |
+| 1. host name and admin user | Prémices | [link](#1-prémices-whose-machine) |
+| 2. the two malicious processes | Under Pressure | [link](#2-under-pressure-two-processes-that-dont-belong) |
+| 3. C2 address and port | Submerged | [link](#3-submerged-the-c2) |
+| 4. C2 framework | Wet Memory | [link](#4-wet-memory-the-framework) |
+| 5. persistence technique | Can't Kill Me | [link](#5-cant-kill-me-persistence) |
+| 6. attack on an internal service | Go or Bust | [link](#6-go-or-bust-the-internal-target) |
+| 7. credentials and uploaded file | Mr. Host | [link](#7-mr-host-decrypting-the-sliver-traffic) |
 
 The addresses `10.10.10.x` below are part of the challenge's evidence, and `198.51.100.0/24` and `203.0.113.0/24` are documentation ranges.
 
@@ -173,21 +170,3 @@ Those results tell the story (times UTC+1):
 | 21:52 to 21:56 | on `/admin` of *AquaCtrl, plateforme de gestion des centrales d'eau*, uploads a file: the list goes from `[aqua.exe, smss.exe]` to `[aqua.exe, aquactrl.exe, smss.exe]` |
 
 The keylogger caught the password in clear. Mr. Host's flag is `username_password_filename`: `aquaterv-admin`, that password, and `aquactrl.exe`.
-
-## 8. Secret Echo
-
-> Déchiffrez le traffic et trouver le flag.
-
-This is the decryption above. We searched all the decrypted messages, both directions, both keys and all encoders, before and after gzip, for `HLB`, `HLB2026` and the base64 of `HLB2026`: nothing. Our notes list two leads left at that point: very short protobuf messages filtered out by our "printable strings of 5 characters or more" extraction (Sliver's `Ping` message has a single integer `Nonce` field, which would fit the name "Echo"), and the cleartext HTTP traffic to `10.10.10.50:5000`. The challenge was solved, but our notes don't keep the final step or the flag, so we stop here.
-
-## 9. Deep Layer
-
-The last questions come with an archive of the AquaTerv server (SHA-256 `33c4ddc7…`). The flag format is `username1_username2_binaire`:
-
-- the administration account on the server, the one used to connect, is `adminterv`;
-- the privileged account the attacker added is `varelia`, the name of the attacking nation in the scenario;
-- the persistence is a systemd service, `aquaterv-update.service`, that runs `/root/aquaterv-update` as root with `Restart=always`, so systemd starts it again whenever it stops.
-
-## 10. Tic Tac Backdoor
-
-This question is about a second compromised machine, with its own evidence. We have no notes on how it was solved, so it isn't covered here.

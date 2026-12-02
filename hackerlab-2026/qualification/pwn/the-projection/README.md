@@ -9,11 +9,11 @@
 
 > Brisez le C2
 
-Same mission as [Gingembre](../../web/gingembre/), *Inception*, and the same target: the attacker's command-and-control server, *Spectre*. Gingembre got us admin on its web panel and code execution through the admin bot. This challenge wants a file from the machine itself: `/home/svc/user.txt`.
+Mission *Inception*, level 2: the attacker's command-and-control server, *Spectre*. The web panel can be taken over up to code execution through its admin bot. This challenge wants a file from the machine itself: `/home/svc/user.txt`.
 
-## Reusing the Gingembre chain
+## The chain
 
-The steps to get there are the same as in Gingembre:
+The steps to get there:
 
 1. log in with the NoSQL injection in the `$where` predicate;
 2. read `analyst`'s reset token through an error message;
@@ -36,7 +36,7 @@ fs.writeFileSync('/opt/spectre/public/uploads/projection.txt', data);
 Line by line:
 
 - `">` closes the HTML attribute the filename is printed in, so what follows is read as new HTML.
-- `window.constructor.constructor('return process')()` is the jsdom escape from Gingembre: `window.constructor.constructor` is `Function`, and a function built with it runs in Node's context, where `process` exists.
+- `window.constructor.constructor('return process')()` is the jsdom escape: `window.constructor.constructor` is `Function`, and a function built with it runs in Node's context, where `process` exists.
 - `process.getBuiltinModule('fs')` gets Node's filesystem module directly from `process`. We can't use `require` from inside a page script, and this recent Node API doesn't need it.
 - The script reads the flag file and writes a copy into `/opt/spectre/public/uploads/`, a folder the web app serves to anyone.
 - `<x a=".png` opens a dummy tag and attribute that swallow the rest of the original markup. It also keeps `.png` at the end of the filename, most likely so the upload is still accepted as an image.

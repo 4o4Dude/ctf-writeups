@@ -4,16 +4,15 @@
 |---|---|
 | Event | HackerLab 2026, qualifiers |
 | Category | forensics (and one misc) |
-| Challenges | 7, from Dead Air (50 points, 59 solves) to The Ashen Seal (100 points, 52 solves) |
+| Challenges | 6, from Breadcrumbs (70 points, 59 solves) to The Ashen Seal (100 points, 52 solves) |
 | Flags | `HLB2026{...}` |
 
 > L'Hopital Central de Tervalis a déclenché son plan d'urgence cyber a 17h45 aujourd'hui. Cinq plateformes medicales chiffrées.
 
-A ransomware incident at the Tervalis hospital (HCT). We get a year of web server logs from the five hospital platforms, and an SSH key to an investigation account on the compromised server. Three questions are answered from the logs, three from the server, and the last one from the ransomware binary itself.
+A ransomware incident at the Tervalis hospital (HCT). We get a year of web server logs from the five hospital platforms, and an SSH key to an investigation account on the compromised server. Three questions are answered from the logs, two from the server, and the last one from the ransomware binary itself.
 
 | Question | Challenge | Section |
 |---|---|---|
-| 1. acknowledge the briefing | Dead Air | [The briefing](#1-the-briefing) |
 | 2. attacker's IP and first appearance | Breadcrumbs | [The attacker](#3-which-attacker) |
 | 3. entry point | Needle | [The entry point](#4-the-entry-point) |
 | 4. persistent binary | Under the Skin | [On the host](#6-what-was-dropped) |
@@ -22,16 +21,6 @@ A ransomware incident at the Tervalis hospital (HCT). We get a year of web serve
 | 7. decrypt a file | The Ashen Seal | [Decrypting](#9-the-ashen-seal-decrypting-a-file) |
 
 The IP addresses in the logs are in documentation ranges, except the investigation server, written `<host>` below.
-
-## 1. The briefing
-
-The first challenge is the mission order. It ends with a line of Morse code:
-
-```text
--- .. ... ... .---- --- -. ..--.- .- -.-. -.-. ...-- .--. - . -..
-```
-
-Decoded, it's the acknowledgement the order asks for ("Accusez réception"), in leetspeak, and that's the flag.
 
 ## 2. One day out of a year
 
