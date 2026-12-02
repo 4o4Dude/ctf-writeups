@@ -33,6 +33,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Operation Blackout](qualification/forensics/operation-blackout/) | forensics | team |
 | [Ppuri Eomneun Ja](qualification/forensics/ppuri-eomneun-ja/) | forensics | team |
 | [Ransom Me](qualification/forensics/ransom-me/) | forensics | team |
+| [Shockwave](qualification/forensics/shockwave/) | forensics | team |
 | [Vantage](qualification/infra/vantage/) | infra | team |
 | [Den Den Mushi](qualification/misc/den-den-mushi/) | misc | team |
 | [Eshu](qualification/misc/eshu/) | misc | team |
