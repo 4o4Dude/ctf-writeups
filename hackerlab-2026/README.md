@@ -28,6 +28,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Arrival](qualification/forensics/arrival/) | forensics | team |
 | [Barton Fink](qualification/forensics/barton-fink/) | forensics | team |
 | [Counterfeit](qualification/forensics/counterfeit/) | forensics | team |
+| [Eaux Troubles](qualification/forensics/eaux-troubles/) | forensics | team |
 | [Il Mandante](qualification/forensics/il-mandante/) | forensics | team |
 | [Memento](qualification/forensics/memento/) | forensics | team |
 | [Operation Blackout](qualification/forensics/operation-blackout/) | forensics | team |
