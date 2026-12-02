@@ -18,6 +18,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [The Architect](qualification/boot2root/the-architect/) | boot2root | team |
 | [The Totem](qualification/boot2root/the-totem/) | boot2root | team |
 | [Col D. Trail](qualification/brainfuck/col-d-trail/) | brainfuck | team |
+| [Framed](qualification/dfir/framed/) | dfir | team |
 | [Capteur de sécurité](qualification/exploitation/capteur-de-securite/) | exploitation | team |
 | [Portail webmail](qualification/exploitation/portail-webmail/) | exploitation | team |
 | [Serveur de rebond](qualification/exploitation/serveur-de-rebond/) | exploitation | team |
@@ -35,6 +36,7 @@ Our team: rh33t, sh4ck, str1x and W4r0. I played the qualifiers from France. The
 | [Ppuri Eomneun Ja](qualification/forensics/ppuri-eomneun-ja/) | forensics | team |
 | [Ransom Me](qualification/forensics/ransom-me/) | forensics | team |
 | [Shockwave](qualification/forensics/shockwave/) | forensics | team |
+| [Shutter Island](qualification/forensics/shutter-island/) | forensics | team |
 | [Vantage](qualification/infra/vantage/) | infra | team |
 | [Den Den Mushi](qualification/misc/den-den-mushi/) | misc | team |
 | [Eshu](qualification/misc/eshu/) | misc | team |
