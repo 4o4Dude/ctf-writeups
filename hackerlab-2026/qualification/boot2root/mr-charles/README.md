@@ -85,4 +85,4 @@ The output is a password starting with `svcSudo#M2_…`. As the name suggests, i
 (ALL) ALL
 ```
 
-`sudo cat /root/proof.txt` gives the flag. That same password also opens the next level, [The Architect](../the-architect/).
+`sudo cat /root/proof.txt` gives the proof file. Our notes left this flag marked as not yet validated on the platform, so treat this step with that caveat. That same password also opens the next level, [The Architect](../the-architect/).

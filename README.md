@@ -8,7 +8,7 @@ Each writeup follows the solve in the order it happened: what we looked at first
 
 | Event | Date | Writeups |
 |---|---|---|
-| [HackerLab 2026](hackerlab-2026/) | October to November 2026 | coming soon |
+| [HackerLab 2026](hackerlab-2026/) | August to October 2026 | qualifiers |
 
 ## Layout
 
