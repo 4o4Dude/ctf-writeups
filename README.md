@@ -1,6 +1,6 @@
 # CTF writeups
 
-Writeups for the CTFs I've played, by 404Dude ([Jordan Egue](https://my-portfolio-virid-kappa-48.vercel.app)).
+Writeups for the CTFs I've played, by 404Dude ([Jordan Egue](https://404dude.vercel.app)).
 
 Each writeup follows the solve in the order it happened: what we looked at first, the ideas that didn't work, and what finally gave the flag. Commands come with their real output, and scripts are explained line by line when they matter.
 
